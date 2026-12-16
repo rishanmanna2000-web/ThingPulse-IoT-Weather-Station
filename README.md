@@ -1,4 +1,20 @@
-# ThingPulse ESP8266 Weather Station
+# ThingPulse IoT Weather Station (ESP8266 + OLED)
+
+> **Note:** This is a forked repository based on [ThingPulse/esp8266-weather-station](https://github.com/ThingPulse/esp8266-weather-station). All upstream library code, credits, and MIT License belong to **Daniel Eichhorn / ThingPulse**.
+
+## About This Build
+An IoT weather station built on an **ESP8266** microcontroller paired with a **0.96" SSD1306 I2C OLED display** (`0x3C`) to fetch and parse live meteorological JSON data from the OpenWeatherMap API over Wi-Fi and render real-time weather conditions and forecasts.
+
+### Hardware & Wiring (`WeatherStationDemo`)
+| Component | ESP8266 Pin | Notes |
+| :--- | :--- | :--- |
+| SSD1306 OLED `SDA` | `D3` (`GPIO 0`) | I2C Data (`I2C_DISPLAY_ADDRESS = 0x3c`) |
+| SSD1306 OLED `SCL` | `D4` (`GPIO 2`) | I2C Clock (`SDC_PIN`) |
+| SSD1306 OLED `VCC` / `GND` | `3.3V` / `GND` | Power |
+
+---
+
+# Original Documentation — ThingPulse ESP8266 Weather Station
 
 [![PlatformIO Registry](https://badges.registry.platformio.org/packages/thingpulse/library/ESP8266%20Weather%20Station.svg)](https://registry.platformio.org/libraries/thingpulse/ESP8266%20Weather%20Station)
 [![PlatformIO CI](https://github.com/ThingPulse/esp8266-weather-station/actions/workflows/main.yml/badge.svg)](https://github.com/ThingPulse/esp8266-weather-station/actions)
