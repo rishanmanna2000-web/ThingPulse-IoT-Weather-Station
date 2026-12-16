@@ -1,16 +1,22 @@
-# ThingPulse IoT Weather Station (ESP8266 + OLED)
+# ThingPulse IoT Weather Station (ESP8266)
 
 > **Note:** This is a forked repository based on [ThingPulse/esp8266-weather-station](https://github.com/ThingPulse/esp8266-weather-station). All upstream library code, credits, and MIT License belong to **Daniel Eichhorn / ThingPulse**.
 
 ## About This Build
-An IoT weather station built on an **ESP8266** microcontroller paired with a **0.96" SSD1306 I2C OLED display** (`0x3C`) to fetch and parse live meteorological JSON data from the OpenWeatherMap API over Wi-Fi and render real-time weather conditions and forecasts.
+An IoT weather station built on an **ESP8266 NodeMCU** mounted on perfboard and wired to a **2.8" `240×320` ILI9341 Color TFT SPI Display (`V1.2`)** (and compatible with `0.96" SSD1306 I2C OLED` setups via the `ESP8266 Weather Station` library). It connects over Wi-Fi to fetch and parse live OpenWeatherMap JSON forecasts, NTP time, and lunar phase/sun data.
 
-### Hardware & Wiring (`WeatherStationDemo`)
-| Component | ESP8266 Pin | Notes |
-| :--- | :--- | :--- |
-| SSD1306 OLED `SDA` | `D3` (`GPIO 0`) | I2C Data (`I2C_DISPLAY_ADDRESS = 0x3c`) |
-| SSD1306 OLED `SCL` | `D4` (`GPIO 2`) | I2C Clock (`SDC_PIN`) |
-| SSD1306 OLED `VCC` / `GND` | `3.3V` / `GND` | Power |
+### Build Gallery
+
+| Live Display (Ashta, IN) | Side Profile (NodeMCU + Perfboard) | Rear PCB (`2.8 TFT SPI 240X320 V1.2`) |
+| :---: | :---: | :---: |
+| <img src="images/weather-station-display.png" alt="ThingPulse Weather Station live TFT display" width="260" /> | <img src="images/weather-station-side-view.png" alt="ESP8266 NodeMCU perfboard side view" width="260" /> | <img src="images/weather-station-rear-wiring.png" alt="2.8 TFT SPI 240X320 V1.2 rear wiring" width="260" /> |
+
+*(The color `240×320` UI pictured above runs ThingPulse's [`esp8266-weather-station-color`](https://github.com/ThingPulse/esp8266-weather-station-color) layout powered by the `ESP8266 Weather Station` & `Json Streaming Parser` libraries.)*
+
+### Hardware Used in This Build
+- **Microcontroller:** ESP8266 NodeMCU
+- **Display:** 2.8" TFT SPI `240×320` V1.2 (ILI9341 + XPT2046 Touch) — also supports 0.96" `SSD1306` I2C OLED (`0x3C`, `SDA = D3`, `SCL = D4` in `WeatherStationDemo`)
+- **Mounting:** Custom perfboard base with angled female header stand for the TFT display
 
 ---
 
